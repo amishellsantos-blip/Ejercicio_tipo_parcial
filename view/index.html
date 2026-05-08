@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drapps - Administrar Empleados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="d-flex justify-content-between align-items-center px-4 py-2 bg-primary text-white">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-people-fill me-2 fs-4"></i>
+            <h5 class="mb-0">Bienvenidos Plataforma Empleados | Drapps.co</h5>
+        </div>
+        <div>
+            <i class="bi bi-twitter me-3"></i>
+            <i class="bi bi-facebook me-3"></i>
+            <i class="bi bi-instagram me-3"></i>
+            <i class="bi bi-linkedin"></i>
+        </div>
+    </header>
+
+    <div class="container mt-5">
+        <h2 class="mb-4">Sistema para administrar empleados en la empresa Drapps</h2>
+        
+        <div class="mb-4">
+            <button class="btn btn-primary me-2" onclick="crearEmpleado()">Agregar Empleado (Con div oculto)</button>
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#buscarModal">Buscar Empleado (Con modal)</button>
+        </div>
+
+        <div id="agregarEmpleadoH">
+            <h4>Nuevo Empleado</h4>
+            <form id="formEmpleado">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">CC</label>
+                        <input type="number" class="form-control" id="ccH" required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nombres</label>
+                        <input type="text" class="form-control" id="nombresH" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Apellidos</label>
+                        <input type="text" class="form-control" id="apellidosH" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Dirección</label>
+                        <input type="text" class="form-control" id="direccionH">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="emailH">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Teléfono</label>
+                        <input type="number" class="form-control" id="telefonoH" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Sueldo Base</label>
+                        <input type="number" class="form-control" id="sueldoBaseH" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Tipo de Empleado</label>
+                        <select class="form-select" id="tipoEmpleadoH">
+                            <option value="Fijo">Fijo</option>
+                            <option value="Contrato">Contrato</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Tipo de Bonificación</label>
+                        <select class="form-select" id="tipoBonificacionH">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="Ninguna">Ninguna</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="button" class="btn btn-success" onclick="agregarEmpleado()">Guardar</button>
+                    <button type="button" class="btn btn-secondary" onclick="cancelarCrear()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <h4 class="mt-5 mb-3">Lista de Empleados (Table Hover Rows)</h4>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>No.</th>
+                        <th>CC</th>
+                        <th>Nombres y Apellidos</th>
+                        <th>Dirección</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Sueldo Base</th>
+                        <th>Tipo de Empleado</th>
+                        <th>Tipo de Bonificación</th>
+                        <th>Modificar</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaEmpleadosBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4 d-flex justify-content-end">
+            <h4>Total Nómina Mensual: <span id="totalNomina" class="text-success">$0</span></h4>
+        </div>
+    </div>
+
+    <div class="modal fade" id="buscarModal" tabindex="-1" aria-labelledby="buscarModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="buscarModalLabel">Buscar Empleado</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input type="text" id="buscarCC" class="form-control" placeholder="Ingrese CC del empleado">
+            <div id="resultadoBusqueda" class="mt-3"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            <button type="button" class="btn btn-primary" onclick="buscarEmpleado()">Buscar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center text-muted">
+        <div class="container d-flex justify-content-between">
+            <span>&copy; Copyright <strong>Drapps</strong>. All Rights Reserved</span>
+            <span>Designed by <a href="#" class="text-decoration-none">Drapps</a></span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../model/Empleado.js"></script>
+    <script src="../model/Fijo.js"></script>
+    <script src="../model/ContratoEmpleado.js"></script>
+    <script src="../controller/main.js"></script>
+</body>
+</html>
